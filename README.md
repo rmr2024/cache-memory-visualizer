@@ -1,275 +1,48 @@
-# Cognitia AI App
+# Cache Memory Visualizer
 
-A production-ready full-stack conversational AI web application powered by Groq's LLaMA model and MongoDB Atlas.
+An interactive learning tool for cache memory mapping techniques, as taught in Computer Organization and Architecture. It simulates a sequence of memory accesses against a configurable cache and shows, step by step, how each access is mapped, whether it hits or misses, and which block is replaced.
 
-## Overview
+## Features
 
-Cognitia AI is a simple, single-turn question-answer application. Users enter a question, receive an instant response from the AI, and the conversation is stored in MongoDB Atlas.
-
-### Key Features
-
-- Single question, single response (no multi-turn conversation)
-- Real-time AI response using Groq API (LLaMA 3.1 8B Instant)
-- Persistent storage in MongoDB Atlas
-- Clean, modern UI with loading states
-- Production-ready deployment on Vercel
-
-## Tech Stack
-
-### Backend
-
-- **Runtime**: Node.js 18+
-- **Framework**: Express.js
-- **Database**: MongoDB Atlas (Mongoose ODM)
-- **AI**: Groq API (llama-3.1-8b-instant)
-
-### Frontend
-
-- **Framework**: React 18
-- **Build Tool**: Vite
-- **Styling**: CSS (custom)
-
-## Folder Structure
-
-```
-cognitia-ai-app/
-├── backend/
-│   ├── config/
-│   │   └── db.js           # MongoDB connection
-│   ├── controllers/
-│   │   └── queryController.js # Query processing logic
-│   ├── models/
-│   │   └── Query.js       # Mongoose schema
-│   ├── routes/
-│   │   └── queryRoutes.js # API routes
-│   ├── server.js          # Express app entry
-│   ├── vercel.json       # Vercel config
-│   ├── Dockerfile        # Docker image
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx       # Main component
-│   │   ├── main.jsx      # React entry
-│   │   └── index.css     # Styles
-│   ├── Dockerfile
-│   ├── vite.config.js
-│   └── package.json
-├── docker-compose.yml
-└── README.md
-```
+- **Three mapping techniques:** direct mapping, fully associative and set associative.
+- **Two replacement policies:** first-in, first-out (FIFO) and least recently used (LRU).
+- **Step-by-step simulation:** manual stepping or automatic playback at a configurable speed.
+- **Live statistics:** hit and miss counts, hit ratio and miss ratio as the simulation runs.
+- **Explanations:** the address-mapping formulas and the reasoning behind each step.
+- **Example sequences:** built-in access sequences, or enter your own.
 
 ## Prerequisites
 
-- Node.js 18+
-- npm or yarn
-- MongoDB Atlas account
-- Groq API key
+- Python 3.9 or later
 
-## Setup Steps
-
-### 1. Clone the Repository
+## Getting started
 
 ```bash
-git clone https://github.com/yourusername/cognitia-ai-app.git
-cd cognitia-ai-app
+git clone https://github.com/rmr2024/cache-memory-visualizer.git
+cd cache-memory-visualizer
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-### 2. Backend Setup
+Streamlit opens the application in a browser, by default at `http://localhost:8501`.
 
-```bash
-cd backend
-cp .env.example .env
-```
+## Usage
 
-Edit `.env` with your credentials:
+1. Select a mapping technique in the sidebar.
+2. Configure the cache size and the associated parameters.
+3. Enter a memory access sequence or choose an example.
+4. Select **Start** to begin the simulation.
+5. Step through the accesses or let the simulation run automatically.
+6. Review the hit and miss statistics.
 
-```
-GROQ_API_KEY=your_groq_api_key_here
-MONGO_URI=your_mongodb_atlas_connection_string_here
-PORT=5000
-```
+## Deployment
 
-Install dependencies and start:
+The application can be deployed to [Streamlit Community Cloud](https://share.streamlit.io) by connecting this repository and selecting `app.py` as the entry point.
 
-```bash
-npm install
-npm start
-```
-
-### 3. Frontend Setup
-
-```bash
-cd frontend
-cp .env.example .env
-```
-
-Edit `.env`:
+## Project structure
 
 ```
-VITE_API_URL=http://localhost:5000/api
+app.py              Streamlit application and cache simulator
+requirements.txt    Python dependencies
+backend/, frontend/ Code from the separate Cognitia AI project (see the cognitia-ai-app repository)
 ```
-
-For production, replace with your deployed backend URL:
-
-```
-VITE_API_URL=https://your-backend.vercel.app/api
-```
-
-Install dependencies and start:
-
-```bash
-npm install
-npm run dev
-```
-
-### 4. Development
-
-Open two terminals:
-
-**Terminal 1 (Backend):**
-```bash
-cd backend
-npm run dev
-```
-
-**Terminal 2 (Frontend):**
-```bash
-cd frontend
-npm run dev
-```
-
-Access the app at http://localhost:5173
-
-## Environment Variables
-
-### Backend (.env)
-
-| Variable | Description |
-|----------|-------------|
-| `GROQ_API_KEY` | Your Groq API key from [console.groq.com](https://console.groq.com) |
-| `MONGO_URI` | MongoDB Atlas connection string |
-| `PORT` | Server port (default: 5000) |
-
-### Frontend (.env)
-
-| Variable | Description |
-|----------|-------------|
-| `VITE_API_URL` | Backend API URL (local or deployed) |
-
-## MongoDB Atlas Setup
-
-1. Create account at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
-2. Create a free cluster
-3. Create database user (username/password)
-4. Add IP address to whitelist (0.0.0.0 for development)
-5. Get connection string from "Connect" > "Drivers"
-6. Replace `<password>` with your database user password
-
-## Groq API Usage
-
-1. Create account at [console.groq.com](https://console.groq.com)
-2. Navigate to API Keys
-3. Create new API key
-4. Copy key to `GROQ_API_KEY` in backend `.env`
-
-Model used: `llama-3.1-8b-instant`
-
-## API Documentation
-
-### POST /api/query
-
-Submit a question and receive an AI response.
-
-**Request:**
-
-```json
-{
-  "question": "What is the capital of France?"
-}
-```
-
-**Response:**
-
-```json
-{
-  "answer": "The capital of France is Paris."
-}
-```
-
-**Error Response:**
-
-```json
-{
-  "error": "Question is required and must be a non-empty string"
-}
-```
-
-### GET /api/health
-
-Health check endpoint.
-
-**Response:**
-
-```json
-{
-  "status": "ok"
-}
-```
-
-## Deployment (Vercel)
-
-### Backend Deployment
-
-1. Push code to GitHub
-2. Go to [Vercel](https://vercel.com)
-3. Import repository
-4. Configure:
-   - Framework: Other
-   - Root Directory: backend
-5. Add Environment Variables:
-   - `GROQ_API_KEY`
-   - `MONGO_URI`
-6. Deploy
-
-### Frontend Deployment
-
-1. Go to [Vercel](https://vercel.com)
-2. Import repository
-3. Configure:
-   - Framework: Vite
-   - Root Directory: frontend
-4. Add Environment Variables:
-   - `VITE_API_URL=https://your-backend.vercel.app/api`
-5. Deploy
-
-## Docker Deployment
-
-### Using docker-compose
-
-```bash
-docker-compose up --build
-```
-
-### Manual Build
-
-**Backend:**
-```bash
-cd backend
-docker build -t cognitia-backend .
-docker run -p 5000:5000 -e GROQ_API_KEY=xxx -e MONGO_URI=xxx cognitia-backend
-```
-
-**Frontend:**
-```bash
-cd frontend
-docker build -t cognitia-frontend .
-docker run -p 5173:5173 -e VITE_API_URL=http://localhost:5000/api cognitia-frontend
-```
-
-## License
-
-MIT
-
-## Author
-
-Your Name
